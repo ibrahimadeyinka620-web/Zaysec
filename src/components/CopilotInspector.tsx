@@ -270,7 +270,7 @@ export function CopilotInspector({
               </div>
 
               <p className="text-[11px] text-slate-500 leading-relaxed">
-                Advisory only — Zyrelyx never blocks or bans buyers
+                Advisory only — Zaysec never blocks or bans buyers
                 automatically. You make the final call.
               </p>
             </div>

@@ -328,15 +328,15 @@ export function buildSafeEscrowReply(
   threatType: ThreatType
 ): string {
   if (threatLevel === 'Safe' || threatType === 'None') {
-    return 'Thanks for reaching out! Happy to finalize the asset specifications and delivery timeline right here through Zyrelyx Escrow.';
+    return 'Thanks for reaching out! Happy to finalize the asset specifications and delivery timeline right here through Zaysec Escrow.';
   }
   if (threatType === 'Off-Platform Payment') {
-    return 'For both of our protection, I only accept payments through Zyrelyx Escrow rather than PayPal, CashApp, or external crypto transfers. Let me know when you are ready to fund the on-platform milestone.';
+    return 'For both of our protection, I only accept payments through Zaysec Escrow rather than PayPal, CashApp, or external crypto transfers. Let me know when you are ready to fund the on-platform milestone.';
   }
   if (threatType === 'Phishing') {
-    return 'I do not open external verification links—all Zyrelyx payment statuses and asset releases happen strictly inside the official Zyrelyx escrow thread.';
+    return 'I do not open external verification links—all Zaysec payment statuses and asset releases happen strictly inside the official Zaysec escrow thread.';
   }
-  return 'I keep all deliveries and milestone confirmations on Zyrelyx Escrow with standard review times so both of us remain protected.';
+  return 'I keep all deliveries and milestone confirmations on Zaysec Escrow with standard review times so both of us remain protected.';
 }
 
 const CSV_FORMULA_PREFIX_RE = /^[\t\r ]*[=+\-@]/;

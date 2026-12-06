@@ -47,9 +47,9 @@ export function TopBar({ activeView, onNavigate, onQuickTest }: TopBarProps) {
           <div className="h-16 w-full flex items-center justify-center">
             <button
               type="button"
-              onClick={() => onNavigate('inbox')}
-              aria-label="Zyrelyx Home"
-              title="Zyrelyx"
+              onClick={() => onNavigate('landing')}
+              aria-label="Zaysec Overview"
+              title="Back to Landing Page"
               className="h-10 w-10 rounded-xl bg-[#0A0A0B] text-white flex items-center justify-center hover:bg-slate-800 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
             >
               <Shield className="h-5 w-5" aria-hidden="true" />
@@ -94,10 +94,10 @@ export function TopBar({ activeView, onNavigate, onQuickTest }: TopBarProps) {
             Account
           </span>
           <div
-            title="Zyrelyx Creator Studio"
+            title="Zaysec Creator Studio"
             className="h-9 w-9 rounded-full bg-[#FAF7F4] border border-[#EAE5DD] text-[#5C4B37] text-xs font-semibold flex items-center justify-center"
           >
-            ZY
+            ZS
           </div>
         </div>
       </aside>
@@ -106,17 +106,17 @@ export function TopBar({ activeView, onNavigate, onQuickTest }: TopBarProps) {
       <header className="md:hidden sticky top-0 z-30 bg-white border-b border-[#F0F0F2]">
         <div className="px-4 h-11 flex items-center justify-between gap-3">
           <a
-            href="#inbox"
+            href="#landing"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('inbox');
+              onNavigate('landing');
             }}
             className="inline-flex items-center gap-2 text-base font-bold tracking-tight text-[#0A0A0B] whitespace-nowrap shrink-0"
           >
             <span className="h-7 w-7 rounded-lg bg-[#0A0A0B] text-white flex items-center justify-center">
               <Shield className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span>Zyrelyx</span>
+            <span>Zaysec</span>
           </a>
 
           <button

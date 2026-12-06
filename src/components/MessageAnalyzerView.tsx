@@ -6,6 +6,7 @@ import { ThreatIndicator } from './ThreatBadge';
 
 interface MessageAnalyzerViewProps {
   presets: PresetScenario[];
+  initialMessage?: string;
   onAnalyzeStandalone: (
     message: string,
     sourceLabel: string
@@ -17,10 +18,11 @@ interface MessageAnalyzerViewProps {
 
 export function MessageAnalyzerView({
   presets,
+  initialMessage = '',
   onAnalyzeStandalone,
 }: MessageAnalyzerViewProps) {
   const [sourceLabel, setSourceLabel] = useState('External DM / Off-Thread');
-  const [messageInput, setMessageInput] = useState('');
+  const [messageInput, setMessageInput] = useState(initialMessage);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -241,7 +243,7 @@ export function MessageAnalyzerView({
               <div className="space-y-4" aria-busy="true">
                 <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
                   <span>Analyzing message...</span>
-                  <span>Checking Zyrelyx policy rules</span>
+                  <span>Checking Zaysec policy rules</span>
                 </div>
                 <div className="space-y-4 animate-pulse">
                   <div className="h-14 bg-[#F5F5F7] rounded-2xl" />

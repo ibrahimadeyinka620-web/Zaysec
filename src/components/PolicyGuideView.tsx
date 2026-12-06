@@ -12,17 +12,17 @@ const POLICY_VIOLATIONS = [
     icon: CreditCard,
     title: '01. Off-Platform Payment Requests',
     description:
-      'Requests to skip Zyrelyx Escrow and settle via PayPal, CashApp, or direct crypto wallet transfers remove smart-contract and dispute protection.',
+      'Requests to skip Zaysec Escrow and settle via PayPal, CashApp, or direct crypto wallet transfers remove smart-contract and dispute protection.',
     example:
-      '"Skip the Zyrelyx checkout and send me your CashApp or PayPal tag."',
+      '"Skip the Zaysec checkout and send me your CashApp or PayPal tag."',
   },
   {
     icon: ExternalLink,
     title: '02. Phishing Links',
     description:
-      'Unverified external URLs instructing creators to log in, confirm payouts, or verify wallets outside the official Zyrelyx workspace.',
+      'Unverified external URLs instructing creators to log in, confirm payouts, or verify wallets outside the official Zaysec workspace.',
     example:
-      '"Sign in at http://zyrelyx-escrow-verify.net/claim to receive the payout."',
+      '"Sign in at http://zaysec-escrow-verify.net/claim to receive the payout."',
   },
   {
     icon: Clock,
@@ -47,7 +47,7 @@ const SEVERITY_LEVELS = [
     colorClass: 'text-amber-700',
     label: 'Caution',
     description:
-      'Suspicious pressure tactics or borderline boundary testing that warrants keeping all communication inside Zyrelyx Escrow.',
+      'Suspicious pressure tactics or borderline boundary testing that warrants keeping all communication inside Zaysec Escrow.',
   },
   {
     icon: ShieldAlert,
@@ -65,7 +65,7 @@ export function PolicyGuideView() {
       <header className="h-16 px-6 border-b border-[#F0F0F2] flex items-center justify-between gap-4 shrink-0">
         <div className="flex items-center gap-3 min-w-0">
           <h1 className="text-[15px] font-semibold text-[#0A0A0B] truncate">
-            Zyrelyx Creator Protection Guide
+            Zaysec Creator Protection Guide
           </h1>
           <span className="hidden sm:inline text-xs text-slate-400">
             Policy definitions &amp; classification rules

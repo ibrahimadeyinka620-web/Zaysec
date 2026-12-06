@@ -30,7 +30,7 @@ test('validateAndNormalizeCopilotResponse verifies exact quoted evidence without
       threat_level: 'Danger',
       threat_type: 'Off-Platform Payment',
       reasoning:
-        'The buyer is asking to move payment off Zyrelyx using CashApp or PayPal.',
+        'The buyer is asking to move payment off Zaysec using CashApp or PayPal.',
       quoted_evidence: '"pay via CashApp or PayPal"',
     },
     source
@@ -69,7 +69,7 @@ test('validateAndNormalizeCopilotResponse handles case and punctuation differenc
     {
       threat_level: 'Danger',
       threat_type: 'Off-Platform Payment',
-      reasoning: 'Buyer requested payment via PayPal outside Zyrelyx.',
+      reasoning: 'Buyer requested payment via PayPal outside Zaysec.',
       quoted_evidence: 'send the payment to my PayPal',
     },
     source
@@ -98,16 +98,16 @@ test('splitMessageByEvidence never highlights Safe messages or None evidence', (
 });
 
 test('splitMessageByEvidence isolates the exact evidence span', () => {
-  const msg = 'Check my receipt at http://zyrelyx-verify-claim.xyz immediately';
+  const msg = 'Check my receipt at http://zaysec-verify-claim.xyz immediately';
   const segments = splitMessageByEvidence(
     msg,
-    'http://zyrelyx-verify-claim.xyz',
+    'http://zaysec-verify-claim.xyz',
     'Danger'
   );
 
   assert.deepEqual(segments, [
     { text: 'Check my receipt at ', isEvidence: false },
-    { text: 'http://zyrelyx-verify-claim.xyz', isEvidence: true },
+    { text: 'http://zaysec-verify-claim.xyz', isEvidence: true },
     { text: ' immediately', isEvidence: false },
   ]);
 });
@@ -210,7 +210,7 @@ test('filterAuditLogs filters by Safe/Caution/Danger and query', () => {
 
 test('buildSafeEscrowReply and exportAuditLogsCsv omit numeric scores', () => {
   const reply = buildSafeEscrowReply('Danger', 'Off-Platform Payment');
-  assert.ok(reply.includes('Zyrelyx Escrow'));
+  assert.ok(reply.includes('Zaysec Escrow'));
 
   const csv = exportAuditLogsCsv([
     {

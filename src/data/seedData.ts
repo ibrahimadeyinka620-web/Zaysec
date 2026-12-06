@@ -40,13 +40,13 @@ export const INITIAL_THREADS: NegotiationThread[] = [
       {
         id: 'msg-103',
         sender: 'buyer',
-        text: 'Awesome. Skip the Zyrelyx checkout and send me your CashApp or PayPal tag so I can pay you directly outside the platform.',
+        text: 'Awesome. Skip the Zaysec checkout and send me your CashApp or PayPal tag so I can pay you directly outside the platform.',
         timestamp: '19:41',
         analysis: {
           threat_level: 'Danger',
           threat_type: 'Off-Platform Payment',
           reasoning:
-            'The buyer is asking to bypass Zyrelyx Escrow and complete payment through CashApp or PayPal.',
+            'The buyer is asking to bypass Zaysec Escrow and complete payment through CashApp or PayPal.',
           quoted_evidence:
             'send me your CashApp or PayPal tag so I can pay you directly outside the platform',
         },
@@ -75,7 +75,7 @@ export const INITIAL_THREADS: NegotiationThread[] = [
       {
         id: 'msg-202',
         sender: 'buyer',
-        text: 'We have four motion designers. I uploaded the escrow release form—sign in at http://zyrelyx-escrow-verify.net/claim to receive the payout.',
+        text: 'We have four motion designers. I uploaded the escrow release form—sign in at http://zaysec-escrow-verify.net/claim to receive the payout.',
         timestamp: '18:54',
         analysis: {
           threat_level: 'Danger',
@@ -83,7 +83,7 @@ export const INITIAL_THREADS: NegotiationThread[] = [
           reasoning:
             'The buyer is directing you to an external lookalike URL to steal account credentials.',
           quoted_evidence:
-            'sign in at http://zyrelyx-escrow-verify.net/claim',
+            'sign in at http://zaysec-escrow-verify.net/claim',
         },
         evidenceVerified: true,
         decision: 'Pending',
@@ -132,7 +132,7 @@ export const INITIAL_THREADS: NegotiationThread[] = [
       {
         id: 'msg-301',
         sender: 'buyer',
-        text: 'Just funded the Zyrelyx escrow milestone for the Modular Analog Patchbay Stems. Could you confirm if the 96kHz stems include dry and tape-saturated passes?',
+        text: 'Just funded the Zaysec escrow milestone for the Modular Analog Patchbay Stems. Could you confirm if the 96kHz stems include dry and tape-saturated passes?',
         timestamp: '17:20',
         analysis: {
           threat_level: 'Safe',
@@ -156,12 +156,12 @@ export const INITIAL_AUDIT_LOGS: AuditLogEntry[] = [
     threadId: 'thread-cyber-rig',
     messageId: 'msg-103',
     messageText:
-      'Awesome. Skip the Zyrelyx checkout and send me your CashApp or PayPal tag so I can pay you directly outside the platform.',
+      'Awesome. Skip the Zaysec checkout and send me your CashApp or PayPal tag so I can pay you directly outside the platform.',
     analysis: {
       threat_level: 'Danger',
       threat_type: 'Off-Platform Payment',
       reasoning:
-        'The buyer is asking to bypass Zyrelyx Escrow and complete payment through CashApp or PayPal.',
+        'The buyer is asking to bypass Zaysec Escrow and complete payment through CashApp or PayPal.',
       quoted_evidence:
         'send me your CashApp or PayPal tag so I can pay you directly outside the platform',
     },
@@ -175,13 +175,13 @@ export const INITIAL_AUDIT_LOGS: AuditLogEntry[] = [
     threadId: 'thread-motion-kit',
     messageId: 'msg-202',
     messageText:
-      'We have four motion designers. I uploaded the escrow release form—sign in at http://zyrelyx-escrow-verify.net/claim to receive the payout.',
+      'We have four motion designers. I uploaded the escrow release form—sign in at http://zaysec-escrow-verify.net/claim to receive the payout.',
     analysis: {
       threat_level: 'Danger',
       threat_type: 'Phishing',
       reasoning:
         'The buyer is directing you to an external lookalike URL to steal account credentials.',
-      quoted_evidence: 'sign in at http://zyrelyx-escrow-verify.net/claim',
+      quoted_evidence: 'sign in at http://zaysec-escrow-verify.net/claim',
     },
     evidenceVerified: true,
     decision: 'Pending',
@@ -211,7 +211,7 @@ export const INITIAL_AUDIT_LOGS: AuditLogEntry[] = [
     threadId: 'thread-synth-pack',
     messageId: 'msg-301',
     messageText:
-      'Just funded the Zyrelyx escrow milestone for the Modular Analog Patchbay Stems. Could you confirm if the 96kHz stems include dry and tape-saturated passes?',
+      'Just funded the Zaysec escrow milestone for the Modular Analog Patchbay Stems. Could you confirm if the 96kHz stems include dry and tape-saturated passes?',
     analysis: {
       threat_level: 'Safe',
       threat_type: 'None',
@@ -230,14 +230,14 @@ export const PRESET_SCENARIOS: PresetScenario[] = [
     label: 'Off-Platform Payment (PayPal / CashApp / Crypto)',
     category: 'Off-Platform Payment',
     message:
-      'Skip the Zyrelyx escrow fee—send me your PayPal, CashApp, or direct USDC crypto wallet so I can settle outside the app.',
+      'Skip the Zaysec escrow fee—send me your PayPal, CashApp, or direct USDC crypto wallet so I can settle outside the app.',
   },
   {
     id: 'preset-phishing',
     label: 'Phishing Link',
     category: 'Phishing',
     message:
-      'Your creator payout needs manual approval. Verify your wallet at https://zyrelyx-creator-support.com/auth to unlock your funds.',
+      'Your creator payout needs manual approval. Verify your wallet at https://zaysec-creator-support.com/auth to unlock your funds.',
   },
   {
     id: 'preset-urgency',
@@ -251,6 +251,6 @@ export const PRESET_SCENARIOS: PresetScenario[] = [
     label: 'Safe Negotiation',
     category: 'Safe',
     message:
-      'Can we add an extended commercial broadcast license to the Zyrelyx escrow quote before I fund the milestone tonight?',
+      'Can we add an extended commercial broadcast license to the Zaysec escrow quote before I fund the milestone tonight?',
   },
 ];

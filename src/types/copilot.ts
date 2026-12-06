@@ -62,7 +62,7 @@ export interface AuditLogEntry {
 }
 
 export type ThreadFilter = 'all' | 'flagged' | 'safe';
-export type ViewTab = 'inbox' | 'analyzer' | 'audit' | 'policy';
+export type ViewTab = 'landing' | 'inbox' | 'analyzer' | 'audit' | 'policy';
 
 export interface PresetScenario {
   id: string;

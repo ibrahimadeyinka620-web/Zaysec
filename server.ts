@@ -16,7 +16,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 15;
 
-const COPILOT_SYSTEM_INSTRUCTION = `You are the "Storefront Copilot," a security advisor for Zyrelyx.
+const COPILOT_SYSTEM_INSTRUCTION = `You are the "Storefront Copilot," a security advisor for Zaysec.
 
 Analyze the user's chat message for platform policy violations, specifically:
 - Off-platform payment requests (PayPal, CashApp, Crypto).
@@ -368,7 +368,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Zyrelyx Storefront Copilot listening on http://0.0.0.0:${PORT}`);
+    console.log(`Zaysec listening on http://0.0.0.0:${PORT}`);
   });
 }
 

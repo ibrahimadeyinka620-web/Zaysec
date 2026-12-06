@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AuditLogView } from './components/AuditLogView';
 import { CopilotInspector } from './components/CopilotInspector';
+import { LandingPageView } from './components/LandingPageView';
 import { MessageAnalyzerView } from './components/MessageAnalyzerView';
 import { NegotiationChat } from './components/NegotiationChat';
 import { PolicyGuideView } from './components/PolicyGuideView';
@@ -27,8 +28,8 @@ import {
   getLatestBuyerAnalysis,
 } from './utils/copilot';
 
-const THREADS_STORAGE_KEY = 'zyrelyx_copilot_threads_v1';
-const AUDIT_LOGS_STORAGE_KEY = 'zyrelyx_copilot_audit_v1';
+const THREADS_STORAGE_KEY = 'zaysec_copilot_threads_v1';
+const AUDIT_LOGS_STORAGE_KEY = 'zaysec_copilot_audit_v1';
 
 function loadStoredArray<T>(
   storageKey: string,
@@ -82,8 +83,25 @@ function formatCurrentTime(): string {
   });
 }
 
+function getInitialView(): ViewTab {
+  if (typeof window === 'undefined') return 'landing';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('autostart') === '1') return 'inbox';
+  const requested = params.get('view');
+  if (
+    requested === 'inbox' ||
+    requested === 'analyzer' ||
+    requested === 'audit' ||
+    requested === 'policy'
+  ) {
+    return requested;
+  }
+  return 'landing';
+}
+
 export default function App() {
-  const [activeView, setActiveView] = useState<ViewTab>('inbox');
+  const [activeView, setActiveView] = useState<ViewTab>(getInitialView);
+  const [analyzerPrefill, setAnalyzerPrefill] = useState<string>('');
   const [threads, setThreads] = useState<NegotiationThread[]>(() =>
     loadStoredArray(THREADS_STORAGE_KEY, INITIAL_THREADS, isStoredThread)
   );
@@ -399,6 +417,26 @@ export default function App() {
     setApiError(null);
   };
 
+  const handleEnterWorkspace = (
+    targetView: ViewTab = 'inbox',
+    prefillMessage?: string
+  ) => {
+    if (typeof prefillMessage === 'string') {
+      setAnalyzerPrefill(prefillMessage);
+    } else if (targetView !== 'analyzer') {
+      setAnalyzerPrefill('');
+    }
+    setIsCopilotDrawerOpen(false);
+    setActiveView(targetView);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  };
+
+  if (activeView === 'landing') {
+    return <LandingPageView onEnterWorkspace={handleEnterWorkspace} />;
+  }
+
   return (
     <div className="min-h-screen md:h-screen md:overflow-hidden bg-white text-[#0A0A0B] flex flex-col md:flex-row">
       <TopBar
@@ -409,6 +447,7 @@ export default function App() {
         }}
         onQuickTest={() => {
           setIsCopilotDrawerOpen(false);
+          setAnalyzerPrefill('');
           setActiveView('analyzer');
         }}
       />
@@ -519,7 +558,9 @@ export default function App() {
         {activeView === 'analyzer' && (
           <div className="flex-1 min-h-0 overflow-y-auto bg-white">
             <MessageAnalyzerView
+              key={analyzerPrefill || 'standalone'}
               presets={PRESET_SCENARIOS}
+              initialMessage={analyzerPrefill}
               onAnalyzeStandalone={handleAnalyzeStandalone}
             />
           </div>

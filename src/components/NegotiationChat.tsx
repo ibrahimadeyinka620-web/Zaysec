@@ -385,7 +385,7 @@ export function NegotiationChat({
               placeholder={
                 composerMode === 'buyer'
                   ? 'Paste or type an incoming buyer message to test Copilot fraud detection...'
-                  : 'Write your reply to the buyer (stays on Zyrelyx Escrow)...'
+                  : 'Write your reply to the buyer (stays on Zaysec Escrow)...'
               }
               className="flex-1 bg-transparent py-1 text-sm text-[#0A0A0B] placeholder:text-slate-400 focus:outline-none disabled:opacity-60 resize-none"
             />

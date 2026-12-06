@@ -37,7 +37,7 @@ export function AuditLogView({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'zyrelyx-copilot-audit.csv';
+    link.download = 'zaysec-copilot-audit.csv';
     link.click();
     URL.revokeObjectURL(url);
   };
